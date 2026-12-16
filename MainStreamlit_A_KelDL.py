@@ -158,8 +158,8 @@ def show_sources(docs):
 
 
 def main():
-    st.set_page_config(page_title="Chatbot Pedoman Akademik FTI UAJY", page_icon="📘")
-    st.title("📘 Chatbot Pedoman Akademik, Skripsi, dan Magang")
+    st.set_page_config(page_title="Chatbot Pedoman Akademik FTI UAJY")
+    st.title("Chatbot Pedoman Akademik, Skripsi, dan Magang")
     st.caption("RAG: jawaban hanya berdasarkan Pedoman Akademik FTI UAJY 2026-2027, "
                "Pedoman Skripsi 2024, dan Pedoman Magang 2025.")
 
