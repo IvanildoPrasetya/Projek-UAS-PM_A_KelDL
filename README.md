@@ -11,8 +11,8 @@ Jawaban hanya berdasarkan isi dokumen. Jika informasi tidak ada, chatbot menolak
 
 - Aplikasi (Streamlit Cloud): https://projek-uas-pmakeldl.streamlit.app/
 - Dataset (3 PDF korpus): https://drive.google.com/drive/folders/1J76xQPizBUR5RESW9mCgt6UJ9OKuyj_m?usp=sharing
-- Repository: https://github.com/ocicuky/Projek-UAS-PM_A_KelDL
-
+- Repository: https://github.com/IvanildoPrasetya/Projek-UAS-PM_A_KelDL
+- 
 ## Arsitektur
 
 | Tahap | Implementasi |
