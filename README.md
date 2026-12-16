@@ -1,6 +1,6 @@
 # Chatbot RAG Pedoman Akademik, Skripsi, dan Magang (FTI UAJY)
 
-Chatbot berbasis **Retrieval-Augmented Generation (RAG)** yang menjawab pertanyaan berdasarkan tiga dokumen:
+Chatbot berbasis Retrieval-Augmented Generation (RAG) yang menjawab pertanyaan berdasarkan tiga dokumen:
 - Pedoman Akademik Fakultas Teknologi Industri UAJY 2026-2027
 - Pedoman Skripsi 2024
 - Pedoman Magang 2025
@@ -12,7 +12,7 @@ Jawaban hanya berdasarkan isi dokumen. Jika informasi tidak ada, chatbot menolak
 - Aplikasi (Streamlit Cloud): https://projek-uas-pmakeldl.streamlit.app/
 - Dataset (3 PDF korpus): https://drive.google.com/drive/folders/1J76xQPizBUR5RESW9mCgt6UJ9OKuyj_m?usp=sharing
 - Repository: https://github.com/IvanildoPrasetya/Projek-UAS-PM_A_KelDL
-- 
+  
 ## Hasil evaluasi (test set 20 pertanyaan: 17 dalam cakupan, 3 di luar cakupan atau ambigu)
 
 Recall dan Precision setelah deduplikasi dan hybrid retrieval:
@@ -40,7 +40,6 @@ Evaluasi retrieval dihitung pada k = 1, 3, 4, 5, 8, 10. Generasi jawaban di note
 ## Struktur repository
 
 ```
-.
 Notebook_RAG_CHAT_A_KelDL.ipynb
 MODEL_RAG_CHAT_KelDL.h5
 MainStreamlit_A_KelDL.py
@@ -63,7 +62,7 @@ API key gratis dari https://console.groq.com. Alternatifnya, isi di kolom sideba
 ## Deploy di Streamlit Cloud
 
 1. Unggah semua berkas di atas ke repository GitHub publik (folder PDF tidak perlu diunggah).
-2. Di https://share.streamlit.io pilih **Create app**, isi repository, branch `main`, dan Main file path `MainStreamlit_A_KelDL.py`.
+2. Di https://share.streamlit.io pilih Create app, isi repository, branch `main`, dan Main file path `MainStreamlit_A_KelDL.py`.
 3. Di Advanced settings: pilih Python 3.12, lalu di Secrets isi:
    ```
    GROQ_API_KEY = "api keynya"
@@ -78,8 +77,8 @@ API key gratis dari https://console.groq.com. Alternatifnya, isi di kolom sideba
 
 ## Keterbatasan
 
-- 73 dari 290 halaman Pedoman Akademik (Pedoman Magang 3 dari 39, Pedoman Skripsi 1 dari 26) memiliki teks kurang dari 80 karakter (kemungkinan berupa gambar atau halaman kosong) sehingga tidak diindeks; tidak ada OCR.
+- 73 dari 290 halaman Pedoman Akademik yaitu Pedoman Magang 3 dari 39, Pedoman Skripsi 1 dari 26 memiliki teks kurang dari 80 karakter yang lain berupa gambar atau halaman kosong sehingga tidak diindeks, dan tidak ada OCR.
 - Perbaikan retrieval tidak merata. Soal font skripsi benar pada evaluasi awal tetapi salah setelah hybrid retrieval, karena pertanyaan memakai "dipakai untuk menulis" sedangkan dokumen memakai "jenis huruf". Soal IPK minimal pengambilan Tugas Akhir masih salah pada evaluasi dan penyebabnya belum diinvestigasi lebih lanjut.
-- Jawaban LLM bisa bervariasi walau temperature 0 (lihat skenario 1).
-- Satu chunk bisa memuat dua topik sekaligus (misalnya Tabel A-3 dan bagian Kuliah Kerja Nyata), sehingga representasi embedding kurang fokus.
-- Penilaian jawaban memakai satu LLM penilai sehingga skornya bisa tidak konsisten; pertanyaan ambigu yang dijawab dengan permintaan klarifikasi tetap diberi skor kebenaran rendah.
+- Jawaban LLM bisa bervariasi walau temperature 0.
+- Satu chunk bisa memuat dua topik sekaligus misalnya Tabel A-3 dan bagian Kuliah Kerja Nyata, sehingga representasi embedding kurang fokus.
+- Penilaian jawaban memakai satu LLM penilai sehingga skornya bisa tidak konsisten, pertanyaan ambigu yang dijawab dengan permintaan klarifikasi tetap diberi skor kebenaran rendah.
