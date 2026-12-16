@@ -1,9 +1,6 @@
 # Chatbot RAG Pedoman Akademik, Skripsi, dan Magang (FTI UAJY)
 
-Projek UAS Pembelajaran Mendalam (Gasal 2026/2027), Universitas Atma Jaya Yogyakarta. Kelompok: **KelDL** | Kelas: **A**
-
-Chatbot berbasis **Retrieval-Augmented Generation (RAG)** yang menjawab pertanyaan seputar tiga dokumen:
-
+Chatbot berbasis **Retrieval-Augmented Generation (RAG)** yang menjawab pertanyaan berdasarkan tiga dokumen:
 - Pedoman Akademik Fakultas Teknologi Industri UAJY 2026-2027
 - Pedoman Skripsi 2024
 - Pedoman Magang 2025
@@ -12,7 +9,7 @@ Jawaban hanya berdasarkan isi dokumen. Jika informasi tidak ada, chatbot menolak
 
 ## Tautan
 
-- Aplikasi (Streamlit Cloud): https://uaspembelajaranmendalam.streamlit.app/
+- Aplikasi (Streamlit Cloud): https://projek-uas-pmakeldl.streamlit.app/
 - Dataset (3 PDF korpus): https://drive.google.com/drive/folders/1J76xQPizBUR5RESW9mCgt6UJ9OKuyj_m?usp=sharing
 - Repository: https://github.com/ocicuky/Projek-UAS-PM_A_KelDL
 
