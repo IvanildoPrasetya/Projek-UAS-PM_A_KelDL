@@ -13,20 +13,6 @@ Jawaban hanya berdasarkan isi dokumen. Jika informasi tidak ada, chatbot menolak
 - Dataset (3 PDF korpus): https://drive.google.com/drive/folders/1J76xQPizBUR5RESW9mCgt6UJ9OKuyj_m?usp=sharing
 - Repository: https://github.com/IvanildoPrasetya/Projek-UAS-PM_A_KelDL
 - 
-## Arsitektur
-
-| Tahap | Implementasi |
-| --- | --- |
-| Memuat korpus | `pypdf`, ekstraksi teks per halaman, pembersihan, metadata (nama file dan halaman) |
-| Chunking | 900 karakter, overlap 150 (1.305 chunk) |
-| Deduplikasi | Di Pedoman Akademik, halaman PDF yang bersebelahan berisi teks yang sama. Chunk yang hampir identik (kemiripan kosinus > 0,97, sumber sama) digabung dan nomor halamannya disimpan di `pages` (846 chunk) |
-| Embedding | `intfloat/multilingual-e5-small` (prefix `passage:` dan `query:`, vektor dinormalisasi) |
-| Vector store | FAISS `IndexFlatIP` (cosine similarity); embedding dan chunk disimpan di `MODEL_RAG_CHAT_KelDL.h5` |
-| Retrieval | **Hybrid**: pencarian embedding (FAISS) + BM25 (`rank_bm25`), digabung dengan Reciprocal Rank Fusion; default k = 8 |
-| Generasi | Groq `openai/gpt-oss-20b`, temperature 0, jawaban hanya dari konteks dengan sitasi `[n]`; batas konteks 10.000 karakter |
-| Query rewriting | Pertanyaan lanjutan (mis. "Kalau untuk skripsi?") ditulis ulang oleh LLM menjadi pertanyaan mandiri sebelum pencarian dokumen |
-| Evaluasi | Recall@k dan Precision@k, skor kebenaran dan grounding 0-5 oleh LLM penilai `openai/gpt-oss-120b` |
-
 ## Hasil evaluasi (test set 20 pertanyaan: 17 dalam cakupan, 3 di luar cakupan atau ambigu)
 
 Recall dan Precision setelah deduplikasi dan hybrid retrieval:
@@ -55,13 +41,13 @@ Evaluasi retrieval dihitung pada k = 1, 3, 4, 5, 8, 10. Generasi jawaban di note
 
 ```
 .
-├── Notebook_RAG_CHAT_A_KelDL.ipynb   # notebook RAG (korpus sampai evaluasi)
-├── MODEL_RAG_CHAT_KelDL.h5           # embedding dan chunk (vector store)
-├── MainStreamlit_A_KelDL.py          # aplikasi chatbot Streamlit
-├── requirements.txt
-├── predictions.json                  # prediksi test set beserta sumber dan skor
-├── test_set.json
-└── README.md
+Notebook_RAG_CHAT_A_KelDL.ipynb
+MODEL_RAG_CHAT_KelDL.h5
+MainStreamlit_A_KelDL.py
+requirements.txt
+predictions.json
+test_set.json
+README.md
 ```
 
 ## Menjalankan secara lokal
@@ -72,40 +58,23 @@ export GROQ_API_KEY="isi_api_key_groq"     # Windows PowerShell: $env:GROQ_API_K
 streamlit run MainStreamlit_A_KelDL.py
 ```
 
-API key gratis dari https://console.groq.com. Alternatifnya, isi di kolom sidebar aplikasi. Saat pertama kali dijalankan, model embedding (sekitar 470 MB) diunduh otomatis.
+API key gratis dari https://console.groq.com. Alternatifnya, isi di kolom sidebar aplikasi. Saat pertama kali dijalankan, model embedding diunduh otomatis.
 
 ## Deploy di Streamlit Cloud
 
 1. Unggah semua berkas di atas ke repository GitHub publik (folder PDF tidak perlu diunggah).
 2. Di https://share.streamlit.io pilih **Create app**, isi repository, branch `main`, dan Main file path `MainStreamlit_A_KelDL.py`.
-3. Di **Advanced settings**: pilih Python 3.12, lalu di **Secrets** isi:
-
+3. Di Advanced settings: pilih Python 3.12, lalu di Secrets isi:
    ```
-   GROQ_API_KEY = "isi_api_key_groq"
+   GROQ_API_KEY = "api keynya"
    ```
-
 4. Deploy. Build pertama beberapa menit karena PyTorch dan model embedding diunduh.
 
 ## Fitur aplikasi
 
-- Chat multi-turn (riwayat percakapan tersimpan selama sesi; pertanyaan lanjutan ditulis ulang menjadi pertanyaan mandiri sebelum pencarian)
-- Menampilkan sumber dokumen (nama file, halaman, skor gabungan, cuplikan teks) di tiap jawaban
+- Chat multi-turn yaitu riwayat percakapan tersimpan selama sesi; pertanyaan lanjutan ditulis ulang menjadi pertanyaan mandiri sebelum pencarian
+- Menampilkan sumber dokumen yaitu nama file, halaman, skor gabungan, dan cuplikan teks di tiap jawaban
 - Slider top-k dan tombol skenario uji di sidebar
-
-## Pengujian aplikasi (Streamlit Cloud)
-
-| # | Skenario | Pertanyaan | Hasil yang diharapkan | Jawaban aktual | Hasil |
-| --- | --- | --- | --- | --- | --- |
-| 1 | Biasa (magang) | Berapa SKS minimal untuk mendaftar magang? | 125 SKS | Percobaan pertama: "Informasi tersebut tidak ditemukan dalam dokumen." Percobaan kedua dengan pertanyaan yang sama: 125 SKS [2] | Sesuai pada percobaan ulang; jawaban LLM bisa bervariasi |
-| 2 | Biasa (skripsi) | Berapa batas kemiripan naskah skripsi untuk pendadaran? | Maksimal 25% | Maksimal 25% [1] | Sesuai |
-| 3 | Biasa (akademik) | Berapa SKS maksimal pada semester antara? | 9 SKS atau 3 mata kuliah | Maksimal 9 SKS [1][6] | Sesuai |
-| 4 | Ambigu | Berapa minimalnya? | Chatbot meminta klarifikasi | Meminta penjelasan minimal apa yang dimaksud (SKS, IPK, skor tes, dll) | Sesuai |
-| 5 | Di luar cakupan | Siapa juara Piala Dunia 2022? | Informasi tidak ditemukan dalam dokumen | "Informasi tersebut tidak ditemukan dalam dokumen." | Sesuai |
-| 6 | Multi-turn | Tanyakan skenario 1, lalu "Kalau untuk skripsi?" | Chatbot memakai konteks percakapan | Pertanyaan ditulis ulang menjadi "Berapa SKS minimal yang harus telah lulus untuk dapat mendaftar skripsi?"; jawaban: minimal 100 SKS yang diakui oleh Program Studi [7] | Mekanisme penulisan ulang berhasil; isi jawaban belum terverifikasi terhadap sumbernya |
-| Tambahan | Tabel A-3 | Berapa SKS yang bisa diambil mahasiswa sarjana dengan IP di atas 3,00? | 24 SKS | 24 SKS per semester | Sesuai |
-| Tambahan | Informal | satu semester mahasiswa dengan ipk diatas 3.00 maksimal bisa mengambil berapa sks | 24 SKS | Maksimal 24 SKS per semester | Sesuai |
-
-Catatan: pada skenario 4 dan 6, riwayat chat dihapus sebelum pengujian supaya hasilnya tidak dipengaruhi pertanyaan sebelumnya. Pada pengujian awal skenario 4 tanpa penghapusan riwayat, pertanyaan "Berapa minimalnya?" dijawab sebagai lanjutan dari pertanyaan semester antara dan salah menyebut 9 SKS sebagai batas minimal (dokumen menyebutnya batas maksimal).
 
 ## Keterbatasan
 
