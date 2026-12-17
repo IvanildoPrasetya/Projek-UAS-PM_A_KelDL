@@ -1,0 +1,3 @@
+Aplikasi: https://projek-uas-pmakeldl.streamlit.app/
+Dataset: https://drive.google.com/drive/folders/1J76xQPizBUR5RESW9mCgt6UJ9OKuyj_m?usp=sharing
+Repository: https://github.com/IvanildoPrasetya/Projek-UAS-PM_A_KelDL
