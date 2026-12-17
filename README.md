@@ -13,30 +13,6 @@ Jawaban hanya berdasarkan isi dokumen. Jika informasi tidak ada, chatbot menolak
 - Dataset (3 PDF korpus): https://drive.google.com/drive/folders/1J76xQPizBUR5RESW9mCgt6UJ9OKuyj_m?usp=sharing
 - Repository: https://github.com/IvanildoPrasetya/Projek-UAS-PM_A_KelDL
   
-## Hasil evaluasi (test set 20 pertanyaan: 17 dalam cakupan, 3 di luar cakupan atau ambigu)
-
-Recall dan Precision setelah deduplikasi dan hybrid retrieval:
-
-| k | Recall@k | Precision@k |
-| --- | --- | --- |
-| 1 | 0,65 | 0,65 |
-| 3 | 0,76 | 0,37 |
-| 4 | 0,82 | 0,31 |
-| 5 | 0,88 | 0,29 |
-| 8 | 0,94 | 0,20 |
-| 10 | 0,94 | 0,16 |
-
-Perbandingan dengan evaluasi awal (embedding saja, tanpa deduplikasi, k = 4):
-
-| Metrik | Awal | Sekarang |
-| --- | --- | --- |
-| Recall@4 | 0,71 | 0,82 |
-| Recall@10 | 0,88 | 0,94 |
-| Rata-rata kebenaran (0-5) | 3,30 | 4,35 |
-| Rata-rata grounding (0-5) | 4,60 | 4,70 |
-
-Evaluasi retrieval dihitung pada k = 1, 3, 4, 5, 8, 10. Generasi jawaban di notebook dan di aplikasi memakai k = 8. Analisis kegagalan lengkap ada di notebook (bagian 9).
-
 ## Struktur repository
 
 ```
